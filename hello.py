@@ -12,6 +12,7 @@ file_path = "sample.txt"
 with open(file_path, "r", encoding="utf-8") as file:
     file_content = file.read()
 
+print("Application Version: 2.0 - CI/CD Test")
 print("File successfully read!")
 
 # Ask a question about the file
