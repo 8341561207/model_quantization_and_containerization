@@ -1,0 +1,170 @@
+Think of Ollama as a local AI model server.
+
+Your Python application will send a prompt to Ollama, Ollama will pass it to the selected model, and the model will generate a response.
+
+Download Ollama for Windows
+
+ollama --version
+
+Download your first LLM model:
+ollama pull llama3.2:1b
+
+Run the model:
+ollama run llama3.2:1b
+
+Hello, introduce yourself.
+Explain Python in simple words.
+
+To exit the chat:
+/bye / ctrl d
+
+Shows all downloaded models:
+ollama list
+
+Shows models currently loaded in memory:
+ollama ps
+
+Shows model information:
+ollama show llama3.2:1b
+
+Ollama exposes an API locally at:
+http://localhost:11434
+
+This calls Ollama's local API and returns information about downloaded models.If it returns model information, your local API is responding:
+Invoke-RestMethod http://localhost:11434/api/tags
+
+
+
+You can also test whether the server is responding by opening this URL in your browser:
+Test local Ollama server
+
+Stop the Llama model:
+ollama stop llama3.2:3b
+
+stop desktop ollama:
+Stop-Process -Name "ollama app" -Force -ErrorAction SilentlyContinue
+
+Stop the Ollama server:
+Get-Process ollama*
+Stop-Process -Name ollama -Force
+
+tep 4. Verify everything is stopped:
+Get-Process ollama* -ErrorAction SilentlyContinue
+
+Expected: connection error because the server is stopped.:
+Invoke-RestMethod http://localhost:11434/api/tags
+
+
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> Stop-Process -Id 2020 -Force
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> Stop-Process -Name "ollama app" -Force -ErrorAction SilentlyContinue
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> Get-Process ollama* 
+
+
+stop llm,then desktop then get process
+
+
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> python hello.py
+Hello World!
+Learning Ollama and Docker
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> ollama --version
+Warning: could not connect to a running Ollama instance
+Warning: client version is 0.40.22
+
+
+
+do model quantization practically for Gemma 3 270M model.currently it is 8Q  to 4Q
+
+1 ollama show gemma3:270m
+ gemma3:270m
+  Model
+    architecture        gemma3         
+    parameters          268.10M        
+    context length      32768          
+    embedding length    640            
+    quantization        Q8_0           
+    template source     go_template 
+
+2 ollama show hf.co/Open4bits/gemma-3-270m-it-gguf:Q4_K_M
+  hf.co/Open4bits/gemma-3-270m-it-gguf:Q4_K_M
+  Model
+    architecture        gemma3                
+    parameters          268M                  
+    context length      32768                 
+    embedding length    640                   
+    quantization        Q4_K_M                
+    template source     gguf_chat_template    
+
+  Capabilities
+    completion    
+
+
+ollama run gemma3:270m:
+
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> ollama run gemma3:270m
+>>> Explain what machine learning is in simple words.
+... Give one real-world example.
+Machine learning is basically teaching computers to learn from data without 
+being explicitly programmed. It's like teaching a child to recognize pictures 
+of cats by showing them lots of examples and letting them learn to identify 
+patterns.
+
+
+
+
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> ollama run hf.co/Open4bits/gemma-3-270m-it-gguf:Q4_K_M
+>>> Explain what machine learning is in simple words.
+... Give one real-world example.
+Machine learning is a type of artificial intelligence that learns from data 
+to make predictions or decisions. It's like teaching a computer to figure 
+things out on its own, without needing to be explicitly programmed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> ollama list
+NAME                                    ID              SIZE      MODIFIED     
+qwen2.5:0.5b                            a8b0c5157701    397 MB    22 hours ago    
+gemma3:270m                             e7d36fb2c3b3    291 MB    22 hours ago    
+hf.co/unsloth/Qwen3-1.7B-GGUF:Q3_K_M    e9545158d985    939 MB    22 hours ago    
+llama3.2:3b                             a80c4f17acd5    2.0 GB    40 hours ago    
+qwen3:1.7b                              8f68893c685c    1.4 GB    41 hours ago    
+qwen3:4b                                359d7dd4bcda    2.5 GB    45 hours ago    
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> ollama ps
+NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL 
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> 

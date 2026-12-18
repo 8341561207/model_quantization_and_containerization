@@ -1,0 +1,29 @@
+2. What do these results tell us?
+A. Total Duration
+- Q4: 914 million ns
+- Q8: 3 billion ns
+Q4 completed the request considerably faster.
+
+B. Load Duration
+- Q4: 21 million ns
+- Q8: 1.87 billion ns
+Q4 loaded much faster in this particular test.
+
+C. Prompt Evaluation
+- Q4: 505 million ns
+- Q8: 453 million ns
+Q8 was slightly faster at processing the input prompt.
+
+D. Response Generation
+- Q4: 327 million ns
+- Q8: 656 million ns
+Q4 generated the answer faster.
+
+Both generated 22 tokens, so this is a useful comparison.
+3. Why was Q4 faster?
+Quantization reduces the precision used to represent model weights.
+- Q8 uses 8-bit quantized weights.
+- Q4 uses 4-bit quantized weights.
+Q4 generally requires less memory bandwidth and storage, which can improve inference speed, particularly on resource-constrained hardware.
+
+However, speed also depends on hardware, model loading, caching and runtime conditions.

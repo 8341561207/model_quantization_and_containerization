@@ -1,0 +1,16 @@
+(base) PS C:\Users\naveen\Music\model_quantization_And_containerization> python hello.py
+File successfully read!
+
+Ask a question about the file: What is machine learning.
+
+========== GEMMA RESPONSE ==========
+Machine learning is a branch of artificial intelligence that allows computers to learn patterns from data and make predictions.
+
+
+========== PERFORMANCE REPORT ==========
+Total Duration: 3014232600
+Load Duration: 1878430600
+Prompt Eval Count: 180
+Prompt Eval Duration: 453827000
+Eval Count: 22
+Eval Duration: 656989000

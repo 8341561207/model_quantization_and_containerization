@@ -1,0 +1,15 @@
+File successfully read!
+
+Ask a question about the file: What is machine learning.
+
+========== GEMMA RESPONSE ==========
+Machine learning is a branch of Artificial Intelligence that allows computers to learn patterns from data and make predictions.
+
+
+========== PERFORMANCE REPORT ==========
+Total Duration: 914803200
+Load Duration: 21247000
+Prompt Eval Count: 180
+Prompt Eval Duration: 505402000
+Eval Count: 22
+Eval Duration: 327860000

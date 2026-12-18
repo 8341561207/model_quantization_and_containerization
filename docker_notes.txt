@@ -1,0 +1,84 @@
+Step 1. Create a new file
+name should be : Dockerfile #  A text file containing instructions Docker follows to build an image.
+add:
+FROM python:3.11-slim   # base image ready made setup where we add the app and installations
+WORKDIR /app  #Sets the working directory inside the container.
+
+COPY: Copies files and directories from the build context (usually your project folder) into the Docker image.
+
+
+Stage 1 — Image building
+RUN
+
+Docker executes this instruction while creating the image.
+RUN pip install -r requirements.txt
+
+
+Meaning: Install the requests library while preparing our image.
+
+
+
+Stage 2 — Container running
+CMD
+
+Docker executes this instruction when we start a container from the image.
+CMD ["python", "hello.py"]
+
+
+
+execution
+
+docker build -t gemma-document-app .
+
+Understand:
+- docker build – Builds an image.
+- -t – Assigns a name/tag.
+- gemma-document-app – Our image name.
+- . – Current directory is the build context.
+
+
+Check your image
+
+docker images
+You should find gemma-document-app in the list.
+
+
+run the container:
+docker run -it --name gemma-app gemma-document-app
+
+container logs:
+docker logs gemma-app
+
+to restart existing app:
+ docker start -ai gemma-app
+
+
+# OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_URL = "http://host.docker.internal:11434/api/generate"
+
+
+
+Concept	What you did
+Base image	python:3.11-slim
+Dockerfile	Defined application setup
+Image	gemma-document-app
+Container	gemma-app
+Build	docker build
+Run	docker run
+Logs	docker logs
+Status	docker ps -a
+
+
+
+Option 1: Share the Docker image
+Docker image
+
+gemma-document-app
+
+
+You upload your image to a Docker registry such as Docker Hub. The other person downloads it using:
+docker pull yourusername/gemma-document-app
+
+
+Then runs:
+docker run -it yourusername/gemma-document-app
