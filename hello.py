@@ -14,6 +14,7 @@ with open(file_path, "r", encoding="utf-8") as file:
 
 print("Application Version: 2.0 - CI/CD Test")
 print("File successfully read!")
+print("hello")
 
 # Ask a question about the file
 question = input("\nAsk a question about the file: ")
