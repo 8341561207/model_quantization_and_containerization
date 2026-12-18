@@ -1,4 +1,4 @@
-from hello import read_document, build_prompt
+from hello import build_prompt, read_document
 
 def test_read_document(tmp_path):
     # Create a temporary text file
