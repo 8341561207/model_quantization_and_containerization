@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY hello.py .
 
-COPY notes/sample.txt /app/sample.txt
+COPY notes/sample.txt /app/notes/sample.txt
 
 COPY requirements.txt .
 
