@@ -82,3 +82,7 @@ docker pull yourusername/gemma-document-app
 
 Then runs:
 docker run -it yourusername/gemma-document-app
+
+
+
+

@@ -1,0 +1,5 @@
+docker pull ghcr.io/8341561207/model_quantization_and_containerization:latest
+
+docker run -it ghcr.io/8341561207/model_quantization_and_containerization:latest
+
+
