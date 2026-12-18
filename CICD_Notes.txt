@@ -3,3 +3,32 @@ docker pull ghcr.io/8341561207/model_quantization_and_containerization:latest
 docker run -it ghcr.io/8341561207/model_quantization_and_containerization:latest
 
 
+1. Code Quality: Use Ruff to check Python code for formatting issues, style violations, and potential errors.
+
+2. Testing: Use Pytest to automatically test application functions and verify that they work correctly.
+
+3. Test Reports: Generate Pytest reports to view passed tests, failed tests, and identify issues.
+
+4. Docker Build: Use Docker Buildx to automatically build Docker images through the CI/CD pipeline.
+
+5. Security Scanning: Use Trivy to scan dependencies and Docker images for known security vulnerabilities.
+
+6. Publishing: Use GitHub Container Registry (GHCR) to store and distribute verified Docker images.
+
+7. Deployment: Use Docker on a deployment server to automatically run updated application containers.
+
+8. Monitoring: Use Docker logs to monitor application output, errors, and execution status.
+
+
+----------------------------------------------------------------------
+1. ruff:
+
+Git Push
+   ↓
+GitHub Actions
+   ↓
+Install Ruff
+   ↓
+Run Ruff Check
+   ↓
+If successful → Build Docker Image
