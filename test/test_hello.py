@@ -1,5 +1,6 @@
 from hello import build_prompt, read_document
 
+
 def test_read_document(tmp_path):
     # Create a temporary text file
     file = tmp_path / "sample.txt"

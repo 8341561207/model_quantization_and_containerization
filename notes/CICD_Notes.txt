@@ -32,3 +32,6 @@ Install Ruff
 Run Ruff Check
    ↓
 If successful → Build Docker Image
+
+Let's allow Ruff to fix its own formatting automatically.:
+ruff check --fix test/test_hello.py
